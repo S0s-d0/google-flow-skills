@@ -1,0 +1,63 @@
+name: Validate skills
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check SKILL.md frontmatter, version sync and self-containment
+        run: |
+          node -e '
+          const fs = require("fs"), path = require("path");
+          const root = "skills", errors = [];
+          const version = fs.readFileSync("VERSION", "utf8").trim();
+          if (!version) errors.push("VERSION is empty");
+          const dirs = fs.readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory());
+          if (!dirs.length) errors.push("no skills found");
+          const listed = JSON.parse(fs.readFileSync(".claude-plugin/marketplace.json", "utf8")).plugins[0].skills
+            .map(s => s.replace(/^\.\//, "").replace(/\/$/, ""));
+          for (const d of dirs) {
+            const file = path.join(root, d.name, "SKILL.md");
+            if (!fs.existsSync(file)) { errors.push(d.name + ": missing SKILL.md"); continue; }
+            const text = fs.readFileSync(file, "utf8");
+            const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+            if (!m) { errors.push(d.name + ": missing frontmatter"); continue; }
+            const fm = m[1];
+            const name = (fm.match(/^name:\s*(.+)$/m) || [])[1];
+            const ver = (fm.match(/^version:\s*(.+)$/m) || [])[1];
+            const descStart = fm.search(/^description:/m);
+            const desc = descStart >= 0 ? fm.slice(descStart) : "";
+            if (!name || name.trim() !== d.name) errors.push(d.name + ": name must match folder (" + name + ")");
+            if (!/^[a-z0-9-]+$/.test(d.name)) errors.push(d.name + ": invalid name");
+            if (!ver || ver.trim() !== version) errors.push(d.name + ": version " + ver + " != VERSION " + version);
+            if (!desc) errors.push(d.name + ": missing description");
+            if (desc && !/Use when/i.test(desc)) errors.push(d.name + ": description missing Use when trigger");
+            if (desc && !/NOT for/i.test(desc)) errors.push(d.name + ": description missing NOT for boundary");
+            if (!listed.includes(path.join(root, d.name).replace(/\\/g, "/"))) errors.push(d.name + ": not listed in .claude-plugin/marketplace.json");
+            for (const ref of text.matchAll(/references\/[a-z0-9._-]+\.md/g)) {
+              if (!fs.existsSync(path.join(root, d.name, ref[0]))) errors.push(d.name + ": broken reference " + ref[0]);
+            }
+            const refDir = path.join(root, d.name, "references");
+            if (fs.existsSync(refDir)) {
+              for (const f of fs.readdirSync(refDir)) {
+                if (f.endsWith(".md") && !text.includes(f)) errors.push(d.name + ": orphaned reference " + f);
+              }
+            }
+            if (/(^|[^./])\.\.\//m.test(text)) errors.push(d.name + ": contains parent-dir (../) reference");
+          }
+          for (const f of [".claude-plugin/plugin.json", ".codex-plugin/plugin.json", ".cursor-plugin/plugin.json", "gemini-extension.json"]) {
+            const v = JSON.parse(fs.readFileSync(f, "utf8")).version;
+            if (v !== version) errors.push(f + ": version " + v + " != VERSION " + version);
+          }
+          const mv = JSON.parse(fs.readFileSync(".claude-plugin/marketplace.json", "utf8")).plugins[0].version;
+          if (mv !== version) errors.push(".claude-plugin/marketplace.json: version " + mv + " != VERSION " + version);
+          if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
+          console.log("OK: " + dirs.length + " skills validated (version " + version + ")");
+          '

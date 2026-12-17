@@ -1,0 +1,46 @@
+{
+  "name": "google-flow-skills",
+  "version": "1.0.0",
+  "description": "Prompt-only Google Flow skills: copy-ready image, video, product, thumbnail and faceless-video prompts for Nano Banana 3 / 2.1 / 2 Lite, Gemini Omni Flash 1.2 and Veo 3.1 Lite. No CLI, MCP or API.",
+  "author": {
+    "name": "Mohammed Mansour",
+    "url": "https://github.com/S0s-d0"
+  },
+  "homepage": "https://github.com/S0s-d0/google-flow-skills",
+  "repository": "https://github.com/S0s-d0/google-flow-skills",
+  "license": "MIT",
+  "keywords": [
+    "google-flow",
+    "nano-banana",
+    "omni-flash",
+    "veo",
+    "prompt-engineering",
+    "image-generation",
+    "video-generation",
+    "product-photography",
+    "youtube-thumbnail",
+    "faceless-video",
+    "avatar",
+    "prompt-only"
+  ],
+  "skills": "./skills",
+  "interface": {
+    "displayName": "Google Flow Prompt-Only",
+    "shortDescription": "Copy-ready Google Flow prompts, no CLI or API",
+    "longDescription": "Six prompt-only Google Flow skills (December 2026 lineup). The agent writes the prompt, recommends the Flow model and settings, and tells you which reference images to attach in what order. You generate manually in Google Flow (flow.google.com). Nothing here runs a CLI, an MCP server or any API.",
+    "developerName": "Mohammed Mansour",
+    "category": "Design",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://github.com/S0s-d0/google-flow-skills",
+    "defaultPrompt": [
+      "Write a cinematic image prompt for Google Flow",
+      "Write a product photoshoot prompt for this product",
+      "Make a YouTube thumbnail concept and prompt",
+      "Turn this topic into a faceless-video production kit",
+      "Write marketplace listing image prompts for this product",
+      "Guide me through setting up my Google Flow avatar and prompt with it"
+    ]
+  }
+}

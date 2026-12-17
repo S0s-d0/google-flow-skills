@@ -1,0 +1,6 @@
+{
+  "name": "google-flow-skills",
+  "version": "1.0.0",
+  "description": "Prompt-only Google Flow skills (December 2026 lineup): copy-ready image, video, product, thumbnail and faceless-video prompts for Nano Banana 3, Omni Flash 1.2 and Veo 3.1 Lite. No CLI, MCP or API.",
+  "contextFileName": "GEMINI.md"
+}

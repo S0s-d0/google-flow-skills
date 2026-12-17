@@ -1,0 +1,27 @@
+{
+  "name": "google-flow-skills",
+  "version": "1.0.0",
+  "description": "Prompt-only Google Flow skills: the agent writes copy-ready image, video, product, thumbnail and faceless-video prompts with Flow settings and reference order; you generate manually in flow.google.com. No CLI, MCP or API.",
+  "author": {
+    "name": "Mohammed Mansour",
+    "url": "https://github.com/S0s-d0"
+  },
+  "homepage": "https://github.com/S0s-d0/google-flow-skills",
+  "repository": "https://github.com/S0s-d0/google-flow-skills",
+  "license": "MIT",
+  "keywords": [
+    "google-flow",
+    "nano-banana",
+    "omni-flash",
+    "veo",
+    "prompt-engineering",
+    "image-generation",
+    "video-generation",
+    "product-photography",
+    "youtube-thumbnail",
+    "faceless-video",
+    "avatar",
+    "prompt-only",
+    "agent-skills"
+  ]
+}

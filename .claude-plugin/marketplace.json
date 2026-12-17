@@ -1,0 +1,23 @@
+{
+  "name": "google-flow-skills",
+  "owner": {
+    "name": "Mohammed Mansour",
+    "url": "https://github.com/S0s-d0"
+  },
+  "plugins": [
+    {
+      "name": "google-flow-skills",
+      "source": "./",
+      "description": "Prompt-only Google Flow skills (December 2026 lineup): the agent writes copy-ready prompts + settings for Nano Banana 3 / 2.1 / 2 Lite, Gemini Omni Flash 1.2 and Veo 3.1 Lite; you generate manually in flow.google.com. No CLI, MCP or API.",
+      "version": "1.0.0",
+      "skills": [
+        "./skills/google-flow-generate",
+        "./skills/google-flow-product-photoshoot",
+        "./skills/google-flow-marketplace-cards",
+        "./skills/google-flow-youtube-thumbnail",
+        "./skills/google-flow-soul-id",
+        "./skills/google-flow-faceless-video"
+      ]
+    }
+  ]
+}
