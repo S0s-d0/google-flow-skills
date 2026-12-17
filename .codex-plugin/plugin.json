@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Prompt-only Google Flow skills: copy-ready image, video, product, thumbnail and faceless-video prompts for Nano Banana 3 / 2.1 / 2 Lite, Gemini Omni Flash 1.2 and Veo 3.1 Lite. No CLI, MCP or API.",
   "author": {
-    "name": "Mohammed Mansour",
+    "name": "Back Source",
     "url": "https://github.com/S0s-d0"
   },
   "homepage": "https://github.com/S0s-d0/google-flow-skills",
@@ -28,7 +28,7 @@
     "displayName": "Google Flow Prompt-Only",
     "shortDescription": "Copy-ready Google Flow prompts, no CLI or API",
     "longDescription": "Six prompt-only Google Flow skills (December 2026 lineup). The agent writes the prompt, recommends the Flow model and settings, and tells you which reference images to attach in what order. You generate manually in Google Flow (flow.google.com). Nothing here runs a CLI, an MCP server or any API.",
-    "developerName": "Mohammed Mansour",
+    "developerName": "Back Source",
     "category": "Design",
     "capabilities": [
       "Read"

@@ -135,4 +135,4 @@ npx skills check             # check for updates / local changes
 ## License
 
 MIT — see [LICENSE](./LICENSE). Original work © 2026 Higgsfield AI; prompt-only
-Google Flow modifications © 2026 Mohammed Mansour.
+Google Flow modifications © 2026 Back Source.

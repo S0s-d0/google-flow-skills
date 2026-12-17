@@ -5,9 +5,9 @@
   "version": "1.0.0",
   "description": "Prompt-only Google Flow skills: copy-ready image, video, product, thumbnail and faceless-video prompts with Flow settings and reference order. No CLI, MCP or API.",
   "author": {
-    "name": "Mohammed Mansour"
+    "name": "Back Source"
   },
-  "publisher": "S0s-d0",
+  "publisher": "Back Source",
   "homepage": "https://github.com/S0s-d0/google-flow-skills",
   "repository": "https://github.com/S0s-d0/google-flow-skills",
   "license": "MIT",
